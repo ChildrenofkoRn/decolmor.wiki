@@ -3,13 +3,13 @@
 require 'decolmor'
 # coefficients, like the method, are for example and are irrelevant:
 def get_gradient_on_light(hex, steps = 10, ko = 1.5)
-  color = Decolmor.rgb_to_hsl(Decolmor.hex_to_rgb(hex))
+  color = Decolmor.hex_to_hsl(hex)
 
   (0...steps).flat_map do |n|
     color_step = color.dup
     k = 7 * ( n / ko.to_f)
     color_step[2] += k
-    Decolmor.rgb_to_hex(Decolmor.hsl_to_rgb(color_step))
+    Decolmor.hsl_to_hex(color_step)
   end
 end
 
